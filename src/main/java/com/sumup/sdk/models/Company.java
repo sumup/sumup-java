@@ -10,9 +10,10 @@ public record Company(
     com.sumup.sdk.models.MerchantsAddress address,
 
     /**
-     * Object metadata which should only be writable for internal applications, and readable by all
-     * clients. **Warning**: Updating Attributes will overwrite the existing data. Make sure to
-     * always include the complete JSON object.
+     * Object metadata of a Company or a Person, readable by all clients. Updating Attributes only
+     * adds or replaces the keys included in the request. Keys that are not included are left
+     * unchanged. The public Merchants API doesn't return the `business_explanation` Company
+     * attribute.
      */
     com.sumup.sdk.models.MerchantsAttributes attributes,
 
@@ -83,9 +84,10 @@ public record Company(
     /**
      * Sets the value for {@code attributes}.
      *
-     * @param attributes Object metadata which should only be writable for internal applications,
-     *     and readable by all clients. **Warning**: Updating Attributes will overwrite the existing
-     *     data. Make sure to always include the complete JSON object.
+     * @param attributes Object metadata of a Company or a Person, readable by all clients. Updating
+     *     Attributes only adds or replaces the keys included in the request. Keys that are not
+     *     included are left unchanged. The public Merchants API doesn't return the
+     *     `business_explanation` Company attribute.
      * @return This builder instance.
      */
     public Builder attributes(com.sumup.sdk.models.MerchantsAttributes attributes) {

@@ -9,8 +9,6 @@ import java.util.Objects;
 public final class GetReaderCheckoutResponseDataPaymentType {
   public static final GetReaderCheckoutResponseDataPaymentType CARD =
       new GetReaderCheckoutResponseDataPaymentType("card");
-  public static final GetReaderCheckoutResponseDataPaymentType PIX =
-      new GetReaderCheckoutResponseDataPaymentType("pix");
 
   private final String value;
 

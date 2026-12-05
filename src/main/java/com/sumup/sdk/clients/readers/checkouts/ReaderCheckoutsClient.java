@@ -176,14 +176,12 @@ public final class ReaderCheckoutsClient {
    *
    * @param merchantCode Merchant Code
    * @param readerId The unique identifier of the Reader
-   * @param request A checkout initial attributes
    *     <p>Call the overload that accepts RequestOptions to customize headers, authorization, or
    *     request timeout.
    * @throws ApiException if the SumUp API returns an error.
    */
-  public void terminate(String merchantCode, String readerId, java.util.Map<String, Object> request)
-      throws ApiException {
-    terminate(merchantCode, readerId, request, null);
+  public void terminate(String merchantCode, String readerId) throws ApiException {
+    terminate(merchantCode, readerId, null);
   }
 
   /**
@@ -202,16 +200,11 @@ public final class ReaderCheckoutsClient {
    *
    * @param merchantCode Merchant Code
    * @param readerId The unique identifier of the Reader
-   * @param request A checkout initial attributes
    * @param requestOptions Request-specific overrides (headers, authorization, or timeout). Pass
    *     {@code null} to use client defaults.
    * @throws ApiException if the SumUp API returns an error.
    */
-  public void terminate(
-      String merchantCode,
-      String readerId,
-      java.util.Map<String, Object> request,
-      RequestOptions requestOptions)
+  public void terminate(String merchantCode, String readerId, RequestOptions requestOptions)
       throws ApiException {
     Objects.requireNonNull(merchantCode, "merchantCode");
     Objects.requireNonNull(readerId, "readerId");
@@ -221,6 +214,6 @@ public final class ReaderCheckoutsClient {
             "{merchant_code}", ApiClient.urlEncode(ApiClient.parameterValue(merchantCode)));
     path = path.replace("{reader_id}", ApiClient.urlEncode(ApiClient.parameterValue(readerId)));
 
-    this.apiClient.send(HttpMethod.POST, path, null, null, request, null, requestOptions);
+    this.apiClient.send(HttpMethod.POST, path, null, null, null, null, requestOptions);
   }
 }

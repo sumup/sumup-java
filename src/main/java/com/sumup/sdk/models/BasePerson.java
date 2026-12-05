@@ -12,15 +12,29 @@ public record BasePerson(
      * For example, in Great Britain, `city` is `post_town`. In the United States, the top-level
      * administrative unit used in addresses is `state`, whereas in Chile it's `region`. Whether an
      * address is valid or not depends on whether the locally required fields are present. Fields
-     * not supported in a country will be ignored.
+     * not supported in a country will be ignored. The street can be given either as free-form
+     * `street_address` lines or as structured `street_name`, `building_number` and
+     * `additional_address_lines`. If both are given, they must agree. At most two street lines are
+     * supported in total. Addresses written with structured street fields are returned with both
+     * the structured fields and the composed `street_address`. Addresses written with only
+     * `street_address` are returned without structured fields. Locations don't support the
+     * structured street fields yet and reject them.
      */
     com.sumup.sdk.models.MerchantsAddress address,
 
     /**
-     * The date of birth of the individual, represented as an ISO 8601:2004 [ISO8601‑2004]
-     * YYYY-MM-DD format.
+     * Object metadata of a Company or a Person, readable by all clients. Updating Attributes only
+     * adds or replaces the keys included in the request. Keys that are not included are left
+     * unchanged. The public Merchants API doesn't return the `business_explanation` Company
+     * attribute.
      */
-    java.time.LocalDate birthdate,
+    com.sumup.sdk.models.MerchantsAttributes attributes,
+
+    /**
+     * The date of birth of the individual as an ISO 8601 calendar date. Reduced precision is
+     * accepted: YYYY-MM-DD, YYYY-MM, or YYYY.
+     */
+    String birthdate,
 
     /**
      * Reflects the status of changes submitted through the `PATCH` endpoints for the Merchant or
@@ -93,7 +107,8 @@ public record BasePerson(
   /** Builder for BasePerson instances. */
   public static final class Builder {
     private com.sumup.sdk.models.MerchantsAddress address;
-    private java.time.LocalDate birthdate;
+    private com.sumup.sdk.models.MerchantsAttributes attributes;
+    private String birthdate;
     private String citizenship;
     private String countryOfResidence;
     private String familyName;
@@ -115,7 +130,13 @@ public record BasePerson(
      *     country conventions. For example, in Great Britain, `city` is `post_town`. In the United
      *     States, the top-level administrative unit used in addresses is `state`, whereas in Chile
      *     it's `region`. Whether an address is valid or not depends on whether the locally required
-     *     fields are present. Fields not supported in a country will be ignored.
+     *     fields are present. Fields not supported in a country will be ignored. The street can be
+     *     given either as free-form `street_address` lines or as structured `street_name`,
+     *     `building_number` and `additional_address_lines`. If both are given, they must agree. At
+     *     most two street lines are supported in total. Addresses written with structured street
+     *     fields are returned with both the structured fields and the composed `street_address`.
+     *     Addresses written with only `street_address` are returned without structured fields.
+     *     Locations don't support the structured street fields yet and reject them.
      * @return This builder instance.
      */
     public Builder address(com.sumup.sdk.models.MerchantsAddress address) {
@@ -124,13 +145,27 @@ public record BasePerson(
     }
 
     /**
-     * Sets the value for {@code birthdate}.
+     * Sets the value for {@code attributes}.
      *
-     * @param birthdate The date of birth of the individual, represented as an ISO 8601:2004
-     *     [ISO8601‑2004] YYYY-MM-DD format.
+     * @param attributes Object metadata of a Company or a Person, readable by all clients. Updating
+     *     Attributes only adds or replaces the keys included in the request. Keys that are not
+     *     included are left unchanged. The public Merchants API doesn't return the
+     *     `business_explanation` Company attribute.
      * @return This builder instance.
      */
-    public Builder birthdate(java.time.LocalDate birthdate) {
+    public Builder attributes(com.sumup.sdk.models.MerchantsAttributes attributes) {
+      this.attributes = attributes;
+      return this;
+    }
+
+    /**
+     * Sets the value for {@code birthdate}.
+     *
+     * @param birthdate The date of birth of the individual as an ISO 8601 calendar date. Reduced
+     *     precision is accepted: YYYY-MM-DD, YYYY-MM, or YYYY.
+     * @return This builder instance.
+     */
+    public Builder birthdate(String birthdate) {
       this.birthdate = birthdate;
       return this;
     }
@@ -271,6 +306,7 @@ public record BasePerson(
     public BasePerson build() {
       return new BasePerson(
           address,
+          attributes,
           birthdate,
           null,
           citizenship,
