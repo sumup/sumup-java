@@ -8,14 +8,32 @@ import java.util.Objects;
  * example, in Great Britain, `city` is `post_town`. In the United States, the top-level
  * administrative unit used in addresses is `state`, whereas in Chile it's `region`. Whether an
  * address is valid or not depends on whether the locally required fields are present. Fields not
- * supported in a country will be ignored.
+ * supported in a country will be ignored. The street can be given either as free-form
+ * `street_address` lines or as structured `street_name`, `building_number` and
+ * `additional_address_lines`. If both are given, they must agree. At most two street lines are
+ * supported in total. Addresses written with structured street fields are returned with both the
+ * structured fields and the composed `street_address`. Addresses written with only `street_address`
+ * are returned without structured fields. Locations don't support the structured street fields yet
+ * and reject them.
  */
 public record MerchantsAddress(
+    /**
+     * Further street lines after the street name and building number, for example an apartment. At
+     * most one line is supported.
+     */
+    java.util.List<String> additionalAddressLines,
+
     /**
      * In Spain, an autonomous community is the first sub-national level of political and
      * administrative division.
      */
     String autonomousCommunity,
+
+    /**
+     * The building number of the address. It is not necessarily numeric, for example `12a` or
+     * `12-14`. Use `S/N` for addresses without a number. Requires `street_name`.
+     */
+    String buildingNumber,
 
     /** The city of the address. */
     String city,
@@ -50,6 +68,9 @@ public record MerchantsAddress(
     /** A postal address in Ireland. */
     String eircode,
 
+    /** A locality represents a suburb or locality as used in postal addresses in Australia. */
+    String locality,
+
     /**
      * A municipality is usually a single administrative division having corporate status and powers
      * of self-government or jurisdiction as granted by national and regional laws to which it is
@@ -83,6 +104,13 @@ public record MerchantsAddress(
     String state,
     java.util.List<String> streetAddress,
 
+    /**
+     * The name of the street, without the building number. Required when `building_number` or
+     * `additional_address_lines` is set. Together with the building number and separator, the
+     * composed street line must fit the 100 character database column.
+     */
+    String streetName,
+
     /** A US system of postal codes used by the United States Postal Service (USPS). */
     String zipCode) {
   /**
@@ -96,7 +124,9 @@ public record MerchantsAddress(
 
   /** Builder for MerchantsAddress instances. */
   public static final class Builder {
+    private java.util.List<String> additionalAddressLines;
     private String autonomousCommunity;
+    private String buildingNumber;
     private String city;
     private String commune;
     private String country;
@@ -104,6 +134,7 @@ public record MerchantsAddress(
     private String department;
     private String district;
     private String eircode;
+    private String locality;
     private String municipality;
     private String neighborhood;
     private String postCode;
@@ -112,9 +143,22 @@ public record MerchantsAddress(
     private String region;
     private String state;
     private java.util.List<String> streetAddress;
+    private String streetName;
     private String zipCode;
 
     private Builder() {}
+
+    /**
+     * Sets the value for {@code additionalAddressLines}.
+     *
+     * @param additionalAddressLines Further street lines after the street name and building number,
+     *     for example an apartment. At most one line is supported.
+     * @return This builder instance.
+     */
+    public Builder additionalAddressLines(java.util.List<String> additionalAddressLines) {
+      this.additionalAddressLines = additionalAddressLines;
+      return this;
+    }
 
     /**
      * Sets the value for {@code autonomousCommunity}.
@@ -125,6 +169,19 @@ public record MerchantsAddress(
      */
     public Builder autonomousCommunity(String autonomousCommunity) {
       this.autonomousCommunity = autonomousCommunity;
+      return this;
+    }
+
+    /**
+     * Sets the value for {@code buildingNumber}.
+     *
+     * @param buildingNumber The building number of the address. It is not necessarily numeric, for
+     *     example `12a` or `12-14`. Use `S/N` for addresses without a number. Requires
+     *     `street_name`.
+     * @return This builder instance.
+     */
+    public Builder buildingNumber(String buildingNumber) {
+      this.buildingNumber = buildingNumber;
       return this;
     }
 
@@ -207,6 +264,18 @@ public record MerchantsAddress(
      */
     public Builder eircode(String eircode) {
       this.eircode = eircode;
+      return this;
+    }
+
+    /**
+     * Sets the value for {@code locality}.
+     *
+     * @param locality A locality represents a suburb or locality as used in postal addresses in
+     *     Australia.
+     * @return This builder instance.
+     */
+    public Builder locality(String locality) {
+      this.locality = locality;
       return this;
     }
 
@@ -306,6 +375,19 @@ public record MerchantsAddress(
     }
 
     /**
+     * Sets the value for {@code streetName}.
+     *
+     * @param streetName The name of the street, without the building number. Required when
+     *     `building_number` or `additional_address_lines` is set. Together with the building number
+     *     and separator, the composed street line must fit the 100 character database column.
+     * @return This builder instance.
+     */
+    public Builder streetName(String streetName) {
+      this.streetName = streetName;
+      return this;
+    }
+
+    /**
      * Sets the value for {@code zipCode}.
      *
      * @param zipCode A US system of postal codes used by the United States Postal Service (USPS).
@@ -323,7 +405,9 @@ public record MerchantsAddress(
      */
     public MerchantsAddress build() {
       return new MerchantsAddress(
+          additionalAddressLines,
           autonomousCommunity,
+          buildingNumber,
           city,
           commune,
           Objects.requireNonNull(country, "country"),
@@ -331,6 +415,7 @@ public record MerchantsAddress(
           department,
           district,
           eircode,
+          locality,
           municipality,
           neighborhood,
           postCode,
@@ -339,6 +424,7 @@ public record MerchantsAddress(
           region,
           state,
           streetAddress,
+          streetName,
           zipCode);
     }
   }

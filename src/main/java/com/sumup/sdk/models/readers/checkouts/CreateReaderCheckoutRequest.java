@@ -35,13 +35,6 @@ public record CreateReaderCheckoutRequest(
      */
     Long installments,
 
-    /**
-     * The payment method type for the transaction. Defaults to `card`. Use `pix` to initiate a Pix
-     * QR-code payment flow on the device. Pix is only supported for Brazilian merchants; other
-     * merchants will receive a 422 error.
-     */
-    com.sumup.sdk.models.readers.checkouts.CreateReaderCheckoutRequestPaymentType paymentType,
-
     /** Webhook URL to which the payment result will be sent. It must be a HTTPS url. */
     String returnUrl,
 
@@ -80,8 +73,6 @@ public record CreateReaderCheckoutRequest(
     private com.sumup.sdk.models.readers.checkouts.CreateReaderCheckoutRequestCardType cardType;
     private String description;
     private Long installments;
-    private com.sumup.sdk.models.readers.checkouts.CreateReaderCheckoutRequestPaymentType
-        paymentType;
     private String returnUrl;
     private java.util.List<Float> tipRates;
     private Long tipTimeout;
@@ -156,20 +147,6 @@ public record CreateReaderCheckoutRequest(
     }
 
     /**
-     * Sets the value for {@code paymentType}.
-     *
-     * @param paymentType The payment method type for the transaction. Defaults to `card`. Use `pix`
-     *     to initiate a Pix QR-code payment flow on the device. Pix is only supported for Brazilian
-     *     merchants; other merchants will receive a 422 error.
-     * @return This builder instance.
-     */
-    public Builder paymentType(
-        com.sumup.sdk.models.readers.checkouts.CreateReaderCheckoutRequestPaymentType paymentType) {
-      this.paymentType = paymentType;
-      return this;
-    }
-
-    /**
      * Sets the value for {@code returnUrl}.
      *
      * @param returnUrl Webhook URL to which the payment result will be sent. It must be a HTTPS
@@ -233,7 +210,6 @@ public record CreateReaderCheckoutRequest(
           cardType,
           description,
           installments,
-          paymentType,
           returnUrl,
           tipRates,
           tipTimeout,

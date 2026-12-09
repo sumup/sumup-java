@@ -18,6 +18,12 @@ public record ProcessCheckout(
     com.sumup.sdk.models.Card card,
 
     /**
+     * Describes how a saved card is charged. Use it together with `token` and `customer_id`. If
+     * omitted, the payment is processed as merchant-initiated with `unscheduled` usage.
+     */
+    com.sumup.sdk.models.CredentialsOnFile credentialsOnFile,
+
+    /**
      * Customer identifier associated with the saved payment instrument. Required when `token` is
      * provided.
      */
@@ -66,6 +72,7 @@ public record ProcessCheckout(
   public static final class Builder {
     private java.util.Map<String, Object> applePay;
     private com.sumup.sdk.models.Card card;
+    private com.sumup.sdk.models.CredentialsOnFile credentialsOnFile;
     private String customerId;
     private java.util.Map<String, Object> googlePay;
     private Long installments;
@@ -96,6 +103,19 @@ public record ProcessCheckout(
      */
     public Builder card(com.sumup.sdk.models.Card card) {
       this.card = card;
+      return this;
+    }
+
+    /**
+     * Sets the value for {@code credentialsOnFile}.
+     *
+     * @param credentialsOnFile Describes how a saved card is charged. Use it together with `token`
+     *     and `customer_id`. If omitted, the payment is processed as merchant-initiated with
+     *     `unscheduled` usage.
+     * @return This builder instance.
+     */
+    public Builder credentialsOnFile(com.sumup.sdk.models.CredentialsOnFile credentialsOnFile) {
+      this.credentialsOnFile = credentialsOnFile;
       return this;
     }
 
@@ -193,6 +213,7 @@ public record ProcessCheckout(
       return new ProcessCheckout(
           applePay,
           card,
+          credentialsOnFile,
           customerId,
           googlePay,
           installments,

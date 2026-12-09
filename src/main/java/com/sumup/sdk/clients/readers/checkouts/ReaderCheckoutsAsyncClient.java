@@ -183,16 +183,14 @@ public final class ReaderCheckoutsAsyncClient {
    *
    * @param merchantCode Merchant Code
    * @param readerId The unique identifier of the Reader
-   * @param request A checkout initial attributes
    *     <p>Call the overload that accepts RequestOptions to customize headers, authorization, or
    *     request timeout.
    * @return CompletableFuture completed when the request finishes.
    * @throws ApiException if the SumUp API returns an error.
    */
-  public CompletableFuture<Void> terminate(
-      String merchantCode, String readerId, java.util.Map<String, Object> request)
+  public CompletableFuture<Void> terminate(String merchantCode, String readerId)
       throws ApiException {
-    return terminate(merchantCode, readerId, request, null);
+    return terminate(merchantCode, readerId, null);
   }
 
   /**
@@ -211,18 +209,13 @@ public final class ReaderCheckoutsAsyncClient {
    *
    * @param merchantCode Merchant Code
    * @param readerId The unique identifier of the Reader
-   * @param request A checkout initial attributes
    * @param requestOptions Request-specific overrides (headers, authorization, or timeout). Pass
    *     {@code null} to use client defaults.
    * @return CompletableFuture completed when the request finishes.
    * @throws ApiException if the SumUp API returns an error.
    */
   public CompletableFuture<Void> terminate(
-      String merchantCode,
-      String readerId,
-      java.util.Map<String, Object> request,
-      RequestOptions requestOptions)
-      throws ApiException {
+      String merchantCode, String readerId, RequestOptions requestOptions) throws ApiException {
     Objects.requireNonNull(merchantCode, "merchantCode");
     Objects.requireNonNull(readerId, "readerId");
     String path = "/v0.1/merchants/{merchant_code}/readers/{reader_id}/terminate";
@@ -231,7 +224,6 @@ public final class ReaderCheckoutsAsyncClient {
             "{merchant_code}", ApiClient.urlEncode(ApiClient.parameterValue(merchantCode)));
     path = path.replace("{reader_id}", ApiClient.urlEncode(ApiClient.parameterValue(readerId)));
 
-    return this.apiClient.sendAsync(
-        HttpMethod.POST, path, null, null, request, null, requestOptions);
+    return this.apiClient.sendAsync(HttpMethod.POST, path, null, null, null, null, requestOptions);
   }
 }
