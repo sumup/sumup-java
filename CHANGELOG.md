@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.1.6](https://github.com/sumup/sumup-java/compare/v0.1.5...v0.1.6) (2026-12-09)
+
+
+### Features
+
+* **codegen:** support nested SDK resources ([#208](https://github.com/sumup/sumup-java/issues/208)) ([c899fbe](https://github.com/sumup/sumup-java/commit/c899fbee9974bf698262096c67de7c9a4d1c2c2a))
+
+
+### Chores
+
+* **deps:** bump actions/create-github-app-token from 3.3.0 to 3.4.0 ([#218](https://github.com/sumup/sumup-java/issues/218)) ([ca2b0aa](https://github.com/sumup/sumup-java/commit/ca2b0aa00dd972483dcd7f6cf5e5d2f89059004c))
+* **deps:** bump actions/setup-go from 7.0.0 to 7.1.0 ([#210](https://github.com/sumup/sumup-java/issues/210)) ([71beaa2](https://github.com/sumup/sumup-java/commit/71beaa232382025761bd03a8e6e556c5d510e70f))
+* **deps:** bump actions/setup-java from 6.2.0 to 6.3.0 ([#211](https://github.com/sumup/sumup-java/issues/211)) ([bfd062e](https://github.com/sumup/sumup-java/commit/bfd062e12db0aa1ec9bd097ca71e4fef35522019))
+* **deps:** bump amannn/action-semantic-pull-request ([#221](https://github.com/sumup/sumup-java/issues/221)) ([830c3a3](https://github.com/sumup/sumup-java/commit/830c3a39d16435e7c87ecddc7cea7198510a7e41))
+* **deps:** bump com.diffplug.spotless from 8.11.0 to 8.12.0 ([#220](https://github.com/sumup/sumup-java/issues/220)) ([67da03b](https://github.com/sumup/sumup-java/commit/67da03b138e41a3186b53bcae1174f2dd216a396))
+* **deps:** bump github.com/pb33f/libopenapi in /codegen ([#212](https://github.com/sumup/sumup-java/issues/212)) ([9743816](https://github.com/sumup/sumup-java/commit/97438163c1654bf4a038efa882d691553d279360))
+* **deps:** bump github.com/pb33f/libopenapi in /codegen ([#222](https://github.com/sumup/sumup-java/issues/222)) ([f9cc7e5](https://github.com/sumup/sumup-java/commit/f9cc7e578323a3c756afce81f05f6ca7d7f4c37e))
+* **deps:** bump gradle-wrapper from 9.9.0 to 9.9.1 ([#213](https://github.com/sumup/sumup-java/issues/213)) ([b79555b](https://github.com/sumup/sumup-java/commit/b79555b518bad38b63d877ebe3a62841ca769f0e))
+* **deps:** bump gradle-wrapper from 9.9.1 to 9.9.3 ([#223](https://github.com/sumup/sumup-java/issues/223)) ([eb5c8cd](https://github.com/sumup/sumup-java/commit/eb5c8cdd48391a1da9e7c5e2325d1c061a022b55))
+* **deps:** bump reviewdog/action-actionlint from 1.83.0 to 1.84.1 ([#214](https://github.com/sumup/sumup-java/issues/214)) ([fdb9da3](https://github.com/sumup/sumup-java/commit/fdb9da32e36caa71e962d45ea067841673c1e562))
+* synced file(s) with sumup/apis ([#207](https://github.com/sumup/sumup-java/issues/207)) ([3059aed](https://github.com/sumup/sumup-java/commit/3059aeddc42c10475d45babd9d28295abb676f71))
+* synced file(s) with sumup/apis ([#215](https://github.com/sumup/sumup-java/issues/215)) ([cbda2ae](https://github.com/sumup/sumup-java/commit/cbda2aee557f559caafc44a23ffc58fde7134f08))
+* synced local 'openapi.json' with remote 'specs/openapi31.json' ([#224](https://github.com/sumup/sumup-java/issues/224)) ([6c7c242](https://github.com/sumup/sumup-java/commit/6c7c2429590455026cc78f914c4538644a74312e))
+
 ## [0.1.5](https://github.com/sumup/sumup-java/compare/v0.1.4...v0.1.5) (2026-11-17)
 
 
