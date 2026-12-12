@@ -16,7 +16,7 @@ import java.util.Objects;
  * are returned without structured fields. Locations don't support the structured street fields yet
  * and reject them.
  */
-public record MerchantsAddress(
+public record Address(
     /**
      * Further street lines after the street name and building number, for example an apartment. At
      * most one line is supported.
@@ -114,15 +114,15 @@ public record MerchantsAddress(
     /** A US system of postal codes used by the United States Postal Service (USPS). */
     String zipCode) {
   /**
-   * Creates a builder for MerchantsAddress.
+   * Creates a builder for Address.
    *
-   * @return Builder that constructs immutable MerchantsAddress instances.
+   * @return Builder that constructs immutable Address instances.
    */
   public static Builder builder() {
     return new Builder();
   }
 
-  /** Builder for MerchantsAddress instances. */
+  /** Builder for Address instances. */
   public static final class Builder {
     private java.util.List<String> additionalAddressLines;
     private String autonomousCommunity;
@@ -399,12 +399,12 @@ public record MerchantsAddress(
     }
 
     /**
-     * Builds an immutable MerchantsAddress instance.
+     * Builds an immutable Address instance.
      *
-     * @return Immutable MerchantsAddress.
+     * @return Immutable Address.
      */
-    public MerchantsAddress build() {
-      return new MerchantsAddress(
+    public Address build() {
+      return new Address(
           additionalAddressLines,
           autonomousCommunity,
           buildingNumber,

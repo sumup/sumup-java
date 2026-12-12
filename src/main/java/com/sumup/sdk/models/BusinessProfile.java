@@ -19,7 +19,7 @@ public record BusinessProfile(
      * `street_address` are returned without structured fields. Locations don't support the
      * structured street fields yet and reject them.
      */
-    com.sumup.sdk.models.MerchantsAddress address,
+    com.sumup.sdk.models.Address address,
 
     /**
      * Settings used to apply the Merchant's branding to email receipts, invoices, checkouts, and
@@ -56,7 +56,7 @@ public record BusinessProfile(
 
   /** Builder for BusinessProfile instances. */
   public static final class Builder {
-    private com.sumup.sdk.models.MerchantsAddress address;
+    private com.sumup.sdk.models.Address address;
     private com.sumup.sdk.models.Branding branding;
     private String dynamicDescriptor;
     private String email;
@@ -82,7 +82,7 @@ public record BusinessProfile(
      *     Locations don't support the structured street fields yet and reject them.
      * @return This builder instance.
      */
-    public Builder address(com.sumup.sdk.models.MerchantsAddress address) {
+    public Builder address(com.sumup.sdk.models.Address address) {
       this.address = address;
       return this;
     }

@@ -3,22 +3,22 @@ package com.sumup.sdk.models;
 
 import java.util.Objects;
 
-public record MerchantsPersonalIdentifiersItem(
+public record PersonalIdentifier(
     /** The unique reference for the personal identifier type as defined in the country SDK. */
     String ref,
 
     /** The value of the personal identifier. */
     String value) {
   /**
-   * Creates a builder for MerchantsPersonalIdentifiersItem.
+   * Creates a builder for PersonalIdentifier.
    *
-   * @return Builder that constructs immutable MerchantsPersonalIdentifiersItem instances.
+   * @return Builder that constructs immutable PersonalIdentifier instances.
    */
   public static Builder builder() {
     return new Builder();
   }
 
-  /** Builder for MerchantsPersonalIdentifiersItem instances. */
+  /** Builder for PersonalIdentifier instances. */
   public static final class Builder {
     private String ref;
     private String value;
@@ -49,12 +49,12 @@ public record MerchantsPersonalIdentifiersItem(
     }
 
     /**
-     * Builds an immutable MerchantsPersonalIdentifiersItem instance.
+     * Builds an immutable PersonalIdentifier instance.
      *
-     * @return Immutable MerchantsPersonalIdentifiersItem.
+     * @return Immutable PersonalIdentifier.
      */
-    public MerchantsPersonalIdentifiersItem build() {
-      return new MerchantsPersonalIdentifiersItem(
+    public PersonalIdentifier build() {
+      return new PersonalIdentifier(
           Objects.requireNonNull(ref, "ref"), Objects.requireNonNull(value, "value"));
     }
   }

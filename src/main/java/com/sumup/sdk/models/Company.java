@@ -7,7 +7,7 @@ package com.sumup.sdk.models;
  */
 public record Company(
     /** The company's primary address. */
-    com.sumup.sdk.models.MerchantsAddress address,
+    com.sumup.sdk.models.Address address,
 
     /**
      * Object metadata of a Company or a Person, readable by all clients. Updating Attributes only
@@ -43,7 +43,7 @@ public record Company(
      * A trading address is where your suppliers, banks or customers send you correspondence to.
      * Trading address can be different to the company's registered address (`address`).
      */
-    com.sumup.sdk.models.MerchantsAddress tradingAddress,
+    com.sumup.sdk.models.Address tradingAddress,
 
     /** HTTP(S) URL of the company's website. */
     String website) {
@@ -58,14 +58,14 @@ public record Company(
 
   /** Builder for Company instances. */
   public static final class Builder {
-    private com.sumup.sdk.models.MerchantsAddress address;
+    private com.sumup.sdk.models.Address address;
     private com.sumup.sdk.models.MerchantsAttributes attributes;
     private com.sumup.sdk.models.CompanyIdentifiers identifiers;
     private String legalType;
     private String merchantCategoryCode;
     private String name;
     private String phoneNumber;
-    private com.sumup.sdk.models.MerchantsAddress tradingAddress;
+    private com.sumup.sdk.models.Address tradingAddress;
     private String website;
 
     private Builder() {}
@@ -76,7 +76,7 @@ public record Company(
      * @param address The company's primary address.
      * @return This builder instance.
      */
-    public Builder address(com.sumup.sdk.models.MerchantsAddress address) {
+    public Builder address(com.sumup.sdk.models.Address address) {
       this.address = address;
       return this;
     }
@@ -161,7 +161,7 @@ public record Company(
      *     (`address`).
      * @return This builder instance.
      */
-    public Builder tradingAddress(com.sumup.sdk.models.MerchantsAddress tradingAddress) {
+    public Builder tradingAddress(com.sumup.sdk.models.Address tradingAddress) {
       this.tradingAddress = tradingAddress;
       return this;
     }
