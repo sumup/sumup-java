@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.7](https://github.com/sumup/sumup-java/compare/v0.1.6...v0.1.7) (2026-12-12)
+
+
+### Chores
+
+* synced file(s) with sumup/apis ([#225](https://github.com/sumup/sumup-java/issues/225)) ([02730f2](https://github.com/sumup/sumup-java/commit/02730f25733b56716c40f8cb93c5d0a8e9bfb679))
+
 ## [0.1.6](https://github.com/sumup/sumup-java/compare/v0.1.5...v0.1.6) (2026-12-09)
 
 
