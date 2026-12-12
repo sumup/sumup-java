@@ -20,7 +20,7 @@ public record BasePerson(
      * `street_address` are returned without structured fields. Locations don't support the
      * structured street fields yet and reject them.
      */
-    com.sumup.sdk.models.MerchantsAddress address,
+    com.sumup.sdk.models.Address address,
 
     /**
      * Object metadata of a Company or a Person, readable by all clients. Updating Attributes only
@@ -65,7 +65,7 @@ public record BasePerson(
     String id,
 
     /** A list of country-specific personal identifiers. */
-    com.sumup.sdk.models.MerchantsPersonalIdentifiers identifiers,
+    com.sumup.sdk.models.PersonalIdentifiers identifiers,
 
     /**
      * The Person's nationality. May be an [ISO3166-1
@@ -106,14 +106,14 @@ public record BasePerson(
 
   /** Builder for BasePerson instances. */
   public static final class Builder {
-    private com.sumup.sdk.models.MerchantsAddress address;
+    private com.sumup.sdk.models.Address address;
     private com.sumup.sdk.models.MerchantsAttributes attributes;
     private String birthdate;
     private String citizenship;
     private String countryOfResidence;
     private String familyName;
     private String givenName;
-    private com.sumup.sdk.models.MerchantsPersonalIdentifiers identifiers;
+    private com.sumup.sdk.models.PersonalIdentifiers identifiers;
     private String nationality;
     private com.sumup.sdk.models.Ownership ownership;
     private String phoneNumber;
@@ -139,7 +139,7 @@ public record BasePerson(
      *     Locations don't support the structured street fields yet and reject them.
      * @return This builder instance.
      */
-    public Builder address(com.sumup.sdk.models.MerchantsAddress address) {
+    public Builder address(com.sumup.sdk.models.Address address) {
       this.address = address;
       return this;
     }
@@ -222,7 +222,7 @@ public record BasePerson(
      * @param identifiers A list of country-specific personal identifiers.
      * @return This builder instance.
      */
-    public Builder identifiers(com.sumup.sdk.models.MerchantsPersonalIdentifiers identifiers) {
+    public Builder identifiers(com.sumup.sdk.models.PersonalIdentifiers identifiers) {
       this.identifiers = identifiers;
       return this;
     }

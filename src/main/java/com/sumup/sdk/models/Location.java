@@ -6,7 +6,7 @@ import java.util.Objects;
 /** Physical Merchant Location with a customer-facing name and address. */
 public record Location(
     /** Physical address of the Location. */
-    com.sumup.sdk.models.MerchantsAddress address,
+    com.sumup.sdk.models.Address address,
 
     /** Customer-facing business name used at the Location. */
     String businessName,
@@ -45,7 +45,7 @@ public record Location(
 
   /** Builder for Location instances. */
   public static final class Builder {
-    private com.sumup.sdk.models.MerchantsAddress address;
+    private com.sumup.sdk.models.Address address;
     private String businessName;
     private String email;
     private String name;
@@ -60,7 +60,7 @@ public record Location(
      * @param address Physical address of the Location.
      * @return This builder instance.
      */
-    public Builder address(com.sumup.sdk.models.MerchantsAddress address) {
+    public Builder address(com.sumup.sdk.models.Address address) {
       this.address = address;
       return this;
     }

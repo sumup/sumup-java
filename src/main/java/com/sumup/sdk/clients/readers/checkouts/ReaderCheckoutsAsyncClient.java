@@ -108,6 +108,75 @@ public final class ReaderCheckoutsAsyncClient {
   }
 
   /**
+   * Create a Go Reader Payment
+   *
+   * <p>Initiates a payment on the SumUp Go terminal identified by the reader ID. Use
+   * `client_transaction_id` as an idempotency key: retrying the request with the same value returns
+   * the result of the original payment instead of creating a duplicate.
+   *
+   * <p>Operation ID: CreateGoReaderCheckout
+   *
+   * @param merchantCode Short unique identifier for the merchant.
+   * @param readerId The unique identifier of the reader.
+   * @param request Payment details to initiate on the reader.
+   *     <p>Call the overload that accepts RequestOptions to customize headers, authorization, or
+   *     request timeout.
+   * @return CompletableFuture resolved with
+   *     com.sumup.sdk.models.readers.checkouts.ReaderPaymentResponse parsed response.
+   * @throws ApiException if the SumUp API returns an error.
+   */
+  public CompletableFuture<com.sumup.sdk.models.readers.checkouts.ReaderPaymentResponse> createOnGo(
+      String merchantCode,
+      String readerId,
+      com.sumup.sdk.models.readers.checkouts.ReaderPaymentRequestParams request)
+      throws ApiException {
+    return createOnGo(merchantCode, readerId, request, null);
+  }
+
+  /**
+   * Create a Go Reader Payment
+   *
+   * <p>Initiates a payment on the SumUp Go terminal identified by the reader ID. Use
+   * `client_transaction_id` as an idempotency key: retrying the request with the same value returns
+   * the result of the original payment instead of creating a duplicate.
+   *
+   * <p>Operation ID: CreateGoReaderCheckout
+   *
+   * @param merchantCode Short unique identifier for the merchant.
+   * @param readerId The unique identifier of the reader.
+   * @param request Payment details to initiate on the reader.
+   * @param requestOptions Request-specific overrides (headers, authorization, or timeout). Pass
+   *     {@code null} to use client defaults.
+   * @return CompletableFuture resolved with
+   *     com.sumup.sdk.models.readers.checkouts.ReaderPaymentResponse parsed response.
+   * @throws ApiException if the SumUp API returns an error.
+   */
+  public CompletableFuture<com.sumup.sdk.models.readers.checkouts.ReaderPaymentResponse> createOnGo(
+      String merchantCode,
+      String readerId,
+      com.sumup.sdk.models.readers.checkouts.ReaderPaymentRequestParams request,
+      RequestOptions requestOptions)
+      throws ApiException {
+    Objects.requireNonNull(merchantCode, "merchantCode");
+    Objects.requireNonNull(readerId, "readerId");
+    Objects.requireNonNull(request, "request");
+    String path = "/v0/merchants/{merchant_code}/readers/{reader_id}/go-checkout";
+    path =
+        path.replace(
+            "{merchant_code}", ApiClient.urlEncode(ApiClient.parameterValue(merchantCode)));
+    path = path.replace("{reader_id}", ApiClient.urlEncode(ApiClient.parameterValue(readerId)));
+
+    return this.apiClient.sendAsync(
+        HttpMethod.POST,
+        path,
+        null,
+        null,
+        request,
+        new TypeReference<com.sumup.sdk.models.readers.checkouts.ReaderPaymentResponse>() {},
+        requestOptions);
+  }
+
+  /**
    * Get a Reader Checkout
    *
    * <p>Get a Checkout for a Reader.
