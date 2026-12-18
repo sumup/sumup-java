@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.7](https://github.com/sumup/sumup-java/compare/v0.1.6...v0.1.7) (2026-12-18)
+
+
+### Chores
+
+* **deps:** bump reviewdog/action-actionlint from 1.84.1 to 1.85.0 ([#227](https://github.com/sumup/sumup-java/issues/227)) ([6a1e8b3](https://github.com/sumup/sumup-java/commit/6a1e8b3b0c8a4cd5a05850047422f611f2412517))
+* synced file(s) with sumup/apis ([#225](https://github.com/sumup/sumup-java/issues/225)) ([02730f2](https://github.com/sumup/sumup-java/commit/02730f25733b56716c40f8cb93c5d0a8e9bfb679))
+* synced file(s) with sumup/apis ([#228](https://github.com/sumup/sumup-java/issues/228)) ([5a479db](https://github.com/sumup/sumup-java/commit/5a479dbaf16ca041bfa428d8811f31a3b3c79a6b))
+
 ## [0.1.6](https://github.com/sumup/sumup-java/compare/v0.1.5...v0.1.6) (2026-12-09)
 
 
