@@ -30,7 +30,9 @@ response fields, and code samples.
 
 ## Java Code Samples
 
-The `samples` command generates a deterministic, versioned JSON catalog of Java examples from the same intermediate representation used to generate the SDK. Each catalog entry contains a complete Java program. Named OpenAPI request examples produce separate entries.
+The `samples` command generates a deterministic, versioned JSON catalog of Java examples from the same intermediate representation used to generate the SDK. Each request sample contains a complete Java program. Named OpenAPI request examples produce separate entries.
+
+Each webhook sample uses the POST operation ID as its ID and includes the event name in `eventType` instead of a request `path`. It shows which event to select in the SumUp Dashboard and how to register a callback for it.
 
 Generate a catalog from the repository root with:
 

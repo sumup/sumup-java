@@ -24,6 +24,18 @@ func TestBuildSamples(t *testing.T) {
 	if catalog.OpenAPIVersion == "" {
 		t.Fatal("OpenAPIVersion is empty")
 	}
+	var paid Sample
+	for _, sample := range catalog.Samples {
+		if sample.ID == "CheckoutPaidWebhook" {
+			paid = sample
+			break
+		}
+	}
+	if paid.OperationID != paid.ID || paid.EventType != "checkouts.paid" || paid.Path != "" || paid.HTTPMethod != "POST" ||
+		!strings.Contains(paid.Source, "events.onCheckoutPaid(") {
+		t.Fatalf("unexpected webhook sample: %+v", paid)
+	}
+
 	if len(catalog.Samples) == 0 {
 		t.Fatal("catalog has no samples")
 	}
