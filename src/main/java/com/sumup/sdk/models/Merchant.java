@@ -17,8 +17,8 @@ public record Merchant(
     String avatar,
 
     /**
-     * Business information about the merchant. This information will be visible to the merchant's
-     * customers.
+     * A Merchant's _public_ profile intended to be used for their customers. The information has no
+     * regulatory relevance and is voluntarily provided by Users for their Merchant.
      */
     com.sumup.sdk.models.BusinessProfile businessProfile,
 
@@ -157,8 +157,9 @@ public record Merchant(
     /**
      * Sets the value for {@code businessProfile}.
      *
-     * @param businessProfile Business information about the merchant. This information will be
-     *     visible to the merchant's customers.
+     * @param businessProfile A Merchant's _public_ profile intended to be used for their customers.
+     *     The information has no regulatory relevance and is voluntarily provided by Users for
+     *     their Merchant.
      * @return This builder instance.
      */
     public Builder businessProfile(com.sumup.sdk.models.BusinessProfile businessProfile) {
