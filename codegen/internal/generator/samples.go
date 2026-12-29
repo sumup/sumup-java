@@ -29,7 +29,7 @@ type SampleSDK struct {
 	Version string `json:"version"`
 }
 
-// Sample is a complete Java program for one OpenAPI operation example.
+// Sample shows how to call an API operation or handle a webhook.
 type Sample struct {
 	ID          string `json:"id"`
 	OperationID string `json:"operationId"`
@@ -37,7 +37,8 @@ type Sample struct {
 	Summary     string `json:"summary,omitempty"`
 	Description string `json:"description,omitempty"`
 	HTTPMethod  string `json:"httpMethod"`
-	Path        string `json:"path"`
+	Path        string `json:"path,omitempty"`
+	EventType   string `json:"eventType,omitempty"`
 	Source      string `json:"sample"`
 }
 
@@ -106,6 +107,32 @@ func BuildSamples(params Params, sdkVersion string) (*SampleCatalog, error) {
 			}
 		}
 	}
+	events, err := collectEvents(doc, params)
+	if err != nil {
+		return nil, err
+	}
+	for _, event := range events {
+		source := fmt.Sprintf(`import %[1]s.SumUpClient;
+import %[1]s.events.EventsHandler;
+
+// Select %[3]s under Event destinations in the SumUp Dashboard.
+public final class %[2]sWebhookExample {
+  public static EventsHandler createHandler(SumUpClient client) {
+    var events = client.eventsHandler(System.getenv("SUMUP_EVENT_SECRET"), event -> {});
+    events.on%[2]s(event -> System.out.println(event.id()));
+    return events;
+  }
+}
+`, event.Package, event.Name, event.EventType)
+		samples = append(samples, Sample{
+			ID:          event.OperationID,
+			OperationID: event.OperationID,
+			HTTPMethod:  "POST",
+			EventType:   event.EventType,
+			Source:      source,
+		})
+	}
+
 	sort.Slice(samples, func(i, j int) bool { return samples[i].ID < samples[j].ID })
 
 	openAPIVersion := ""

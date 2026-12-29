@@ -13,7 +13,10 @@ import (
 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
 )
 
-type eventData struct{ Name, Type, TypeMember, Description, Model, Package string }
+type eventData struct {
+	OperationID, EventType                              string
+	Name, Type, TypeMember, Description, Model, Package string
+}
 
 func eventObjectSchemaName(op *v3.Operation) (string, error) {
 	if op.Extensions == nil || op.Extensions.GetOrZero("x-object") == nil {
@@ -32,7 +35,7 @@ func eventObjectSchemaName(op *v3.Operation) (string, error) {
 	return name, nil
 }
 
-func renderEvents(doc *v3.Document, params Params) error {
+func collectEvents(doc *v3.Document, params Params) ([]eventData, error) {
 	events := []eventData{}
 	if doc.Webhooks != nil {
 		for eventType, path := range doc.Webhooks.FromOldest() {
@@ -42,16 +45,33 @@ func renderEvents(doc *v3.Document, params Params) error {
 			op := path.Post
 			model, err := eventObjectSchemaName(op)
 			if err != nil {
-				return fmt.Errorf("event %s: %w", eventType, err)
+				return nil, fmt.Errorf("event %s: %w", eventType, err)
 			}
 			if doc.Components == nil || doc.Components.Schemas.GetOrZero(model) == nil || op.OperationId == "" {
-				return fmt.Errorf("event %s: invalid object reference or operation ID", eventType)
+				return nil, fmt.Errorf("event %s: invalid object reference or operation ID", eventType)
 			}
 			description := strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", "*/", "*&#47;").Replace(op.Description)
-			events = append(events, eventData{pascalCase(strings.TrimSuffix(op.OperationId, "Webhook"), ""), strconv.Quote(eventType), enumConstantName(eventType), description, pascalCase(model, ""), params.BasePackage})
+			events = append(events, eventData{
+				OperationID: op.OperationId,
+				EventType:   eventType,
+				Name:        pascalCase(strings.TrimSuffix(op.OperationId, "Webhook"), ""),
+				Type:        strconv.Quote(eventType),
+				TypeMember:  enumConstantName(eventType),
+				Description: description,
+				Model:       pascalCase(model, ""),
+				Package:     params.BasePackage,
+			})
 		}
 	}
 	slices.SortFunc(events, func(a, b eventData) int { return cmp.Compare(a.Type, b.Type) })
+	return events, nil
+}
+
+func renderEvents(doc *v3.Document, params Params) error {
+	events, err := collectEvents(doc, params)
+	if err != nil {
+		return err
+	}
 	dir := filepath.Join(params.OutputDir, params.basePackagePath(), "events")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return fmt.Errorf("create events directory: %w", err)
