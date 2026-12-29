@@ -115,7 +115,6 @@ func BuildSamples(params Params, sdkVersion string) (*SampleCatalog, error) {
 		source := fmt.Sprintf(`import %[1]s.SumUpClient;
 import %[1]s.events.EventsHandler;
 
-// Select %[3]s under Event destinations in the SumUp Dashboard.
 public final class %[2]sWebhookExample {
   public static EventsHandler createHandler(SumUpClient client) {
     var events = client.eventsHandler(System.getenv("SUMUP_EVENT_SECRET"), event -> {});
@@ -123,7 +122,7 @@ public final class %[2]sWebhookExample {
     return events;
   }
 }
-`, event.Package, event.Name, event.EventType)
+`, event.Package, event.Name)
 		samples = append(samples, Sample{
 			ID:          event.OperationID,
 			OperationID: event.OperationID,
