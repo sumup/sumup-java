@@ -7,8 +7,11 @@ import java.util.Objects;
 
 /** Type of the resource associated with the event */
 public final class EventObjectType {
+  public static final EventObjectType CHECKOUT = new EventObjectType("checkout");
   public static final EventObjectType MEMBER = new EventObjectType("member");
   public static final EventObjectType READER = new EventObjectType("reader");
+  public static final EventObjectType ROLE = new EventObjectType("role");
+  public static final EventObjectType SALE = new EventObjectType("sale");
 
   private final String value;
 
