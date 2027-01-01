@@ -122,7 +122,8 @@ public final class TransactionsAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.TransactionFull>() {},
-        requestOptions);
+        requestOptions,
+        "GetTransactionV2.1");
   }
 
   /**
@@ -213,7 +214,8 @@ public final class TransactionsAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.ListTransactionsV21Response>() {},
-        requestOptions);
+        requestOptions,
+        "ListTransactionsV2.1");
   }
 
   /**
@@ -285,7 +287,8 @@ public final class TransactionsAsyncClient {
         null,
         request,
         new TypeReference<java.util.Map<String, Object>>() {},
-        requestOptions);
+        requestOptions,
+        "RefundTransaction");
   }
 
   /** Optional query parameters for this request. */

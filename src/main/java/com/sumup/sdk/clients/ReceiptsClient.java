@@ -113,7 +113,8 @@ public final class ReceiptsClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Receipt>() {},
-        requestOptions);
+        requestOptions,
+        "GetReceipt");
   }
 
   /** Optional query parameters for this request. */

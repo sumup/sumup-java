@@ -79,7 +79,8 @@ public final class CustomersClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Customer>() {},
-        requestOptions);
+        requestOptions,
+        "CreateCustomer");
   }
 
   /**
@@ -120,7 +121,15 @@ public final class CustomersClient {
     path = path.replace("{customer_id}", ApiClient.urlEncode(ApiClient.parameterValue(customerId)));
     path = path.replace("{token}", ApiClient.urlEncode(ApiClient.parameterValue(token)));
 
-    this.apiClient.send(HttpMethod.DELETE, path, null, null, null, null, requestOptions);
+    this.apiClient.send(
+        HttpMethod.DELETE,
+        path,
+        null,
+        null,
+        null,
+        null,
+        requestOptions,
+        "DeactivatePaymentInstrument");
   }
 
   /**
@@ -166,7 +175,8 @@ public final class CustomersClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Customer>() {},
-        requestOptions);
+        requestOptions,
+        "GetCustomer");
   }
 
   /**
@@ -213,7 +223,8 @@ public final class CustomersClient {
         null,
         null,
         new TypeReference<java.util.List<com.sumup.sdk.models.PaymentInstrumentResponse>>() {},
-        requestOptions);
+        requestOptions,
+        "ListPaymentInstruments");
   }
 
   /**
@@ -270,6 +281,7 @@ public final class CustomersClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Customer>() {},
-        requestOptions);
+        requestOptions,
+        "UpdateCustomer");
   }
 }

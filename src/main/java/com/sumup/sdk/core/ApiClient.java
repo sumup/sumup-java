@@ -29,6 +29,8 @@ import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 
 /** Minimal HTTP client wrapper used by the generated SDK clients. */
 public final class ApiClient {
@@ -41,6 +43,8 @@ public final class ApiClient {
   private final Duration requestTimeout;
   private final ObjectMapper objectMapper;
   private final String accessToken;
+  private final Consumer<DeprecationNotice> deprecationHandler;
+  private final Map<String, DeprecationNotice> notices = new ConcurrentHashMap<>();
 
   private ApiClient(Builder builder) {
     HttpClient.Builder httpBuilder =
@@ -54,6 +58,7 @@ public final class ApiClient {
         builder.requestTimeout != null ? builder.requestTimeout : DEFAULT_REQUEST_TIMEOUT;
     this.objectMapper = builder.objectMapper != null ? builder.objectMapper : defaultObjectMapper();
     this.accessToken = builder.accessToken;
+    this.deprecationHandler = builder.deprecationHandler;
   }
 
   public static Builder builder() {
@@ -78,6 +83,18 @@ public final class ApiClient {
       Object body,
       TypeReference<T> responseType,
       RequestOptions requestOptions) {
+    return send(method, path, queryParams, headerParams, body, responseType, requestOptions, null);
+  }
+
+  public <T> T send(
+      HttpMethod method,
+      String path,
+      Map<String, Object> queryParams,
+      Map<String, String> headerParams,
+      Object body,
+      TypeReference<T> responseType,
+      RequestOptions requestOptions,
+      String operationId) {
     HttpRequest request =
         buildRequest(method, path, queryParams, headerParams, body, requestOptions);
     HttpResponse<String> response;
@@ -90,7 +107,7 @@ public final class ApiClient {
       throw transportException(e);
     }
     try {
-      return readResponse(response, responseType);
+      return readResponse(response, responseType, operationId);
     } catch (IOException e) {
       throw new ApiException("Failed to decode response", e);
     }
@@ -114,6 +131,19 @@ public final class ApiClient {
       Object body,
       TypeReference<T> responseType,
       RequestOptions requestOptions) {
+    return sendAsync(
+        method, path, queryParams, headerParams, body, responseType, requestOptions, null);
+  }
+
+  public <T> CompletableFuture<T> sendAsync(
+      HttpMethod method,
+      String path,
+      Map<String, Object> queryParams,
+      Map<String, String> headerParams,
+      Object body,
+      TypeReference<T> responseType,
+      RequestOptions requestOptions,
+      String operationId) {
     HttpRequest request =
         buildRequest(method, path, queryParams, headerParams, body, requestOptions);
     return httpClient
@@ -131,7 +161,7 @@ public final class ApiClient {
                 throw transportException(cause);
               }
               try {
-                return readResponse(response, responseType);
+                return readResponse(response, responseType, operationId);
               } catch (IOException e) {
                 throw new ApiException("Failed to decode response", e);
               }
@@ -175,8 +205,25 @@ public final class ApiClient {
     return requestBuilder.build();
   }
 
-  private <T> T readResponse(HttpResponse<String> response, TypeReference<T> responseType)
+  private void reportDeprecation(String operationId, HttpResponse<?> response) {
+    if (deprecationHandler == null || operationId == null) {
+      return;
+    }
+    var notice = DeprecationNotice.from(operationId, response.headers());
+    if (notice == null || notice.equals(notices.put(operationId, notice))) {
+      return;
+    }
+    try {
+      deprecationHandler.accept(notice);
+    } catch (RuntimeException ignored) {
+      // Diagnostics must not interrupt payments or mask API errors.
+    }
+  }
+
+  private <T> T readResponse(
+      HttpResponse<String> response, TypeReference<T> responseType, String operationId)
       throws IOException {
+    reportDeprecation(operationId, response);
     int status = response.statusCode();
     if (status / 100 == 2) {
       if (responseType == null) {
@@ -375,6 +422,16 @@ public final class ApiClient {
     private URI baseUri;
     private ObjectMapper objectMapper;
     private String accessToken;
+    private Consumer<DeprecationNotice> deprecationHandler =
+        notice ->
+            System.getLogger("com.sumup.sdk")
+                .log(System.Logger.Level.WARNING, "SumUp API deprecation: " + notice);
+
+    /** Replaces the default warning handler. Pass null to disable warnings. */
+    public Builder deprecationHandler(Consumer<DeprecationNotice> handler) {
+      this.deprecationHandler = handler;
+      return this;
+    }
 
     public Builder httpClient(HttpClient httpClient) {
       this.httpClient = Objects.requireNonNull(httpClient, "httpClient");

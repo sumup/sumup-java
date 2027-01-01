@@ -70,7 +70,8 @@ public final class MerchantsClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Merchant>() {},
-        requestOptions);
+        requestOptions,
+        "GetMerchant");
   }
 
   /**
@@ -123,7 +124,8 @@ public final class MerchantsClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Person>() {},
-        requestOptions);
+        requestOptions,
+        "GetPerson");
   }
 
   /**
@@ -172,6 +174,7 @@ public final class MerchantsClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.ListPersonsResponseBody>() {},
-        requestOptions);
+        requestOptions,
+        "ListPersons");
   }
 }

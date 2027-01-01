@@ -99,7 +99,8 @@ public final class CheckoutsClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Checkout>() {},
-        requestOptions);
+        requestOptions,
+        "CreateCheckout");
   }
 
   /**
@@ -162,7 +163,8 @@ public final class CheckoutsClient {
         null,
         request,
         new TypeReference<java.util.Map<String, Object>>() {},
-        requestOptions);
+        requestOptions,
+        "CreateApplePaySession");
   }
 
   /**
@@ -212,7 +214,8 @@ public final class CheckoutsClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Checkout>() {},
-        requestOptions);
+        requestOptions,
+        "DeactivateCheckout");
   }
 
   /**
@@ -264,7 +267,8 @@ public final class CheckoutsClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.CheckoutSuccess>() {},
-        requestOptions);
+        requestOptions,
+        "GetCheckout");
   }
 
   /**
@@ -330,7 +334,8 @@ public final class CheckoutsClient {
         null,
         null,
         new TypeReference<java.util.List<com.sumup.sdk.models.CheckoutSuccess>>() {},
-        requestOptions);
+        requestOptions,
+        "ListCheckouts");
   }
 
   /**
@@ -412,7 +417,8 @@ public final class CheckoutsClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.GetPaymentMethodsResponse>() {},
-        requestOptions);
+        requestOptions,
+        "GetPaymentMethods");
   }
 
   /**
@@ -487,7 +493,8 @@ public final class CheckoutsClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.CheckoutSuccess2>() {},
-        requestOptions);
+        requestOptions,
+        "ProcessCheckout");
   }
 
   /**
@@ -548,7 +555,8 @@ public final class CheckoutsClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Checkout>() {},
-        requestOptions);
+        requestOptions,
+        "UpdateCheckout");
   }
 
   /** Optional query parameters for this request. */

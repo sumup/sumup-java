@@ -88,7 +88,8 @@ public final class MembersAsyncClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Member>() {},
-        requestOptions);
+        requestOptions,
+        "CreateMerchantMember");
   }
 
   /**
@@ -134,7 +135,7 @@ public final class MembersAsyncClient {
             "{merchant_code}", ApiClient.urlEncode(ApiClient.parameterValue(merchantCode)));
 
     return this.apiClient.sendAsync(
-        HttpMethod.DELETE, path, null, null, null, null, requestOptions);
+        HttpMethod.DELETE, path, null, null, null, null, requestOptions, "DeleteMerchantMember");
   }
 
   /**
@@ -187,7 +188,8 @@ public final class MembersAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Member>() {},
-        requestOptions);
+        requestOptions,
+        "GetMerchantMember");
   }
 
   /**
@@ -266,7 +268,8 @@ public final class MembersAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.ListMerchantMembersResponse>() {},
-        requestOptions);
+        requestOptions,
+        "ListMerchantMembers");
   }
 
   /**
@@ -337,7 +340,8 @@ public final class MembersAsyncClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Member>() {},
-        requestOptions);
+        requestOptions,
+        "UpdateMerchantMember");
   }
 
   /** Optional query parameters for this request. */

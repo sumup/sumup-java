@@ -254,6 +254,12 @@ readerIdFuture
     .join();
 ```
 
+## API deprecation warnings
+
+When a response includes a valid `Deprecation` or `Sunset` date, the client warns through `System.Logger` once per operation. It warns again if the dates or links change. The notice includes the OpenAPI operation ID, available dates, and any replacement and documentation links.
+
+On the `SumUpClient` or `SumUpAsyncClient` builder, call `.deprecationHandler(null)` to disable warnings or `.deprecationHandler(notices::add)` to collect `DeprecationNotice` records.
+
 ## Handling errors
 
 Catch `ApiStatusException` to inspect an unsuccessful API response:

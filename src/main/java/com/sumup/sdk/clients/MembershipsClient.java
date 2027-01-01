@@ -92,7 +92,8 @@ public final class MembershipsClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.ListMembershipsResponse>() {},
-        requestOptions);
+        requestOptions,
+        "ListMemberships");
   }
 
   /** Optional query parameters for this request. */

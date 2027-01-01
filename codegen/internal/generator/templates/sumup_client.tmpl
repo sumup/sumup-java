@@ -131,6 +131,12 @@ public final class {{ .ClassName }} {
             return this;
         }
 
+        /** Replaces the default API deprecation warning handler. Pass null to disable warnings. */
+        public Builder deprecationHandler(Consumer<DeprecationNotice> handler) {
+            this.apiClientBuilder.deprecationHandler(handler);
+            return this;
+        }
+
         /**
          * Overrides the base URI used by the underlying ApiClient.
          *

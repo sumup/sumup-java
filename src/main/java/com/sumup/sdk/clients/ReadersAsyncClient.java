@@ -101,7 +101,8 @@ public final class ReadersAsyncClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Reader>() {},
-        requestOptions);
+        requestOptions,
+        "CreateReader");
   }
 
   /**
@@ -147,7 +148,7 @@ public final class ReadersAsyncClient {
     path = path.replace("{reader_id}", ApiClient.urlEncode(ApiClient.parameterValue(readerId)));
 
     return this.apiClient.sendAsync(
-        HttpMethod.DELETE, path, null, null, null, null, requestOptions);
+        HttpMethod.DELETE, path, null, null, null, null, requestOptions, "DeleteReader");
   }
 
   /**
@@ -229,7 +230,8 @@ public final class ReadersAsyncClient {
         headerParams,
         null,
         new TypeReference<com.sumup.sdk.models.Reader>() {},
-        requestOptions);
+        requestOptions,
+        "GetReader");
   }
 
   /**
@@ -298,7 +300,8 @@ public final class ReadersAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.StatusResponse>() {},
-        requestOptions);
+        requestOptions,
+        "GetReaderStatus");
   }
 
   /**
@@ -349,7 +352,8 @@ public final class ReadersAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.ListReadersResponse>() {},
-        requestOptions);
+        requestOptions,
+        "ListReaders");
   }
 
   /**
@@ -414,7 +418,8 @@ public final class ReadersAsyncClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Reader>() {},
-        requestOptions);
+        requestOptions,
+        "UpdateReader");
   }
 
   /** Optional header overrides for this request. */

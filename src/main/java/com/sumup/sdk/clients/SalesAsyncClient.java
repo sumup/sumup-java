@@ -88,7 +88,8 @@ public final class SalesAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Sale>() {},
-        requestOptions);
+        requestOptions,
+        "GetSaleV10");
   }
 
   /**
@@ -171,7 +172,8 @@ public final class SalesAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.SalePage>() {},
-        requestOptions);
+        requestOptions,
+        "ListSalesV10");
   }
 
   /**
@@ -236,7 +238,8 @@ public final class SalesAsyncClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.SaleSearchResponse>() {},
-        requestOptions);
+        requestOptions,
+        "SearchSalesV10");
   }
 
   /** Optional query parameters for this request. */

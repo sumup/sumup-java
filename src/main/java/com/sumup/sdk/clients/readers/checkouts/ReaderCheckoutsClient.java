@@ -99,7 +99,8 @@ public final class ReaderCheckoutsClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.readers.checkouts.CreateReaderCheckoutResponse>() {},
-        requestOptions);
+        requestOptions,
+        "CreateReaderCheckout");
   }
 
   /**
@@ -166,7 +167,8 @@ public final class ReaderCheckoutsClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.readers.checkouts.ReaderPaymentResponse>() {},
-        requestOptions);
+        requestOptions,
+        "CreateGoReaderCheckout");
   }
 
   /**
@@ -224,7 +226,8 @@ public final class ReaderCheckoutsClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.readers.checkouts.GetReaderCheckoutResponse>() {},
-        requestOptions);
+        requestOptions,
+        "GetReaderCheckout");
   }
 
   /**
@@ -281,6 +284,7 @@ public final class ReaderCheckoutsClient {
             "{merchant_code}", ApiClient.urlEncode(ApiClient.parameterValue(merchantCode)));
     path = path.replace("{reader_id}", ApiClient.urlEncode(ApiClient.parameterValue(readerId)));
 
-    this.apiClient.send(HttpMethod.POST, path, null, null, null, null, requestOptions);
+    this.apiClient.send(
+        HttpMethod.POST, path, null, null, null, null, requestOptions, "CreateReaderTerminate");
   }
 }

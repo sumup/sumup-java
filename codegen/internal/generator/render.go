@@ -355,6 +355,8 @@ func prepareSumUpClientData(model sdkModel, className string, async bool) map[st
 		"com.sumup.sdk.core.ApiClient",
 		"java.net.http.HttpClient",
 		"java.time.Duration",
+		"com.sumup.sdk.core.DeprecationNotice",
+		"java.util.function.Consumer",
 		"java.util.Objects",
 	}
 	clientInfos := make([]map[string]string, 0, len(model.Clients))
