@@ -357,23 +357,16 @@ func firstTag(tags []string) string {
 
 func deprecationNotice(op *v3.Operation) string {
 	var details map[string]string
-	var description string
 	if op.Extensions != nil {
 		if node := op.Extensions.GetOrZero("x-deprecation"); node != nil {
 			_ = node.Decode(&details)
-		}
-		description = strings.TrimSpace(details["description"])
-		if description == "" {
-			if legacy := op.Extensions.GetOrZero("x-deprecation-notice"); legacy != nil {
-				description = legacy.Value
-			}
 		}
 	}
 	var parts []string
 	if op.Deprecated != nil && *op.Deprecated {
 		parts = append(parts, "<strong>Deprecated.</strong>")
 	}
-	if description = strings.Join(strings.Fields(description), " "); description != "" {
+	if description := strings.Join(strings.Fields(details["description"]), " "); description != "" {
 		parts = append(parts, html.EscapeString(description))
 	}
 	if date := strings.TrimSpace(details["date"]); date != "" {
