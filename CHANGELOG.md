@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.1.7](https://github.com/sumup/sumup-java/compare/v0.1.6...v0.1.7) (2027-01-01)
+
+
+### Features
+
+* add opt-in SDK logging for API deprecations ([#242](https://github.com/sumup/sumup-java/issues/242)) ([f8c15cc](https://github.com/sumup/sumup-java/commit/f8c15cc003ff24f79ba2b8c3813ff51a6fc3cf43))
+* **codegen:** generate webhook handler samples for the developer portal ([#239](https://github.com/sumup/sumup-java/issues/239)) ([cd3c611](https://github.com/sumup/sumup-java/commit/cd3c61189c604da438839047ef2f1f5e33d0b39d))
+* **codegen:** include deprecation details in operation docs ([#243](https://github.com/sumup/sumup-java/issues/243)) ([1fe190d](https://github.com/sumup/sumup-java/commit/1fe190dd61cc09a703dab858ca80bff71462b51b))
+
+
+### Chores
+
+* **codegen:** use x-deprecation for deprecation guidance ([#244](https://github.com/sumup/sumup-java/issues/244)) ([e0988cb](https://github.com/sumup/sumup-java/commit/e0988cbecaab5a8895faf2054b2422f8987116a0))
+* **deps:** bump actions/create-github-app-token from 3.4.0 to 3.5.0 ([#234](https://github.com/sumup/sumup-java/issues/234)) ([e39882a](https://github.com/sumup/sumup-java/commit/e39882af0c8a77e4e152e80e8204a79686f1c38e))
+* **deps:** bump com.fasterxml.jackson:jackson-bom ([#231](https://github.com/sumup/sumup-java/issues/231)) ([cb1a42d](https://github.com/sumup/sumup-java/commit/cb1a42d52db729449d6eb34682b537d9b320f97a))
+* **deps:** bump github.com/pb33f/libopenapi in /codegen ([#236](https://github.com/sumup/sumup-java/issues/236)) ([54b6d9a](https://github.com/sumup/sumup-java/commit/54b6d9a30d489e4505ab34b682423f653e3744d4))
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.4 ([#235](https://github.com/sumup/sumup-java/issues/235)) ([8213cee](https://github.com/sumup/sumup-java/commit/8213cee03327468fdb376a0962e3897356bbdb9b))
+* **deps:** bump gradle-wrapper from 9.9.3 to 9.9.4 ([#233](https://github.com/sumup/sumup-java/issues/233)) ([ba28c61](https://github.com/sumup/sumup-java/commit/ba28c61b9f7d9b80b5a1f85a4292a956a9695422))
+* **deps:** bump reviewdog/action-actionlint from 1.84.1 to 1.85.0 ([#227](https://github.com/sumup/sumup-java/issues/227)) ([6a1e8b3](https://github.com/sumup/sumup-java/commit/6a1e8b3b0c8a4cd5a05850047422f611f2412517))
+* **deps:** bump reviewdog/action-actionlint from 1.85.0 to 1.85.3 ([#237](https://github.com/sumup/sumup-java/issues/237)) ([cb45f2d](https://github.com/sumup/sumup-java/commit/cb45f2d1e00ed44acee3cc8e7ea416d2e3711d57))
+* synced file(s) with sumup/apis ([#225](https://github.com/sumup/sumup-java/issues/225)) ([02730f2](https://github.com/sumup/sumup-java/commit/02730f25733b56716c40f8cb93c5d0a8e9bfb679))
+* synced file(s) with sumup/apis ([#228](https://github.com/sumup/sumup-java/issues/228)) ([5a479db](https://github.com/sumup/sumup-java/commit/5a479dbaf16ca041bfa428d8811f31a3b3c79a6b))
+* synced file(s) with sumup/apis ([#238](https://github.com/sumup/sumup-java/issues/238)) ([6629e6e](https://github.com/sumup/sumup-java/commit/6629e6e614aa213a17e963335d685483de232641))
+* synced file(s) with sumup/apis ([#241](https://github.com/sumup/sumup-java/issues/241)) ([7fd4bf1](https://github.com/sumup/sumup-java/commit/7fd4bf16f194a3e22e89bac24aceb2f21cfa5d08))
+
+
+### Documentation
+
+* **codegen:** remove Dashboard instructions from webhook samples ([#240](https://github.com/sumup/sumup-java/issues/240)) ([25ba188](https://github.com/sumup/sumup-java/commit/25ba188fd7ff97b44dcb60845f85493e95df79f6))
+
 ## [0.1.6](https://github.com/sumup/sumup-java/compare/v0.1.5...v0.1.6) (2026-12-09)
 
 
