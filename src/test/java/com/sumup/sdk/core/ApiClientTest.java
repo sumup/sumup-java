@@ -22,11 +22,11 @@ import java.net.http.HttpHeaders;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.ResourceBundle;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import javax.net.ssl.SSLContext;
@@ -37,19 +37,29 @@ import org.junit.jupiter.api.Test;
 final class ApiClientTest {
 
   @Test
-  void reportsChangesAcrossSyncAndAsyncRequests() {
+  void logsEachSyncAndAsyncResponseWhenConfigured() {
     var http = new CapturingHttpClient(200, "{}");
-    var notices = new ArrayList<DeprecationNotice>();
-    ApiClient api =
-        ApiClient.builder()
-            .httpClient(http)
-            .deprecationHandler(
-                notice -> {
-                  notices.add(notice);
-                  throw new IllegalStateException("logger unavailable");
-                })
-            .build();
+    var logs = new ArrayList<String>();
+    var logger =
+        new System.Logger() {
+          public String getName() {
+            return "test";
+          }
 
+          public boolean isLoggable(Level level) {
+            return level == Level.WARNING;
+          }
+
+          public void log(Level level, ResourceBundle bundle, String message, Throwable error) {
+            logs.add(message);
+            throw new IllegalStateException("logger unavailable");
+          }
+
+          public void log(Level level, ResourceBundle bundle, String message, Object... params) {
+            log(level, bundle, message, (Throwable) null);
+          }
+        };
+    var api = ApiClient.builder().httpClient(http).logger(logger).build();
     var client = new CheckoutsClient(api);
     http.headers = HttpHeaders.of(Map.of("Deprecation", List.of("invalid")), (a, b) -> true);
     client.get("invalid");
@@ -62,19 +72,23 @@ final class ApiClientTest {
                         "</next>; rel=\"next\"",
                         "</v2>; rel=\"successor-version\", </guide>; rel=\"deprecation\"")),
             (a, b) -> true);
+    new CheckoutsClient(ApiClient.builder().httpClient(http).build()).get("quiet");
+    assertTrue(logs.isEmpty());
     client.get("first");
     new CheckoutsAsyncClient(api).get("second").join();
-    assertEquals(
-        List.of(
-            new DeprecationNotice(
-                "GetCheckout", Instant.ofEpochSecond(1798761600), null, "/v2", "/guide")),
-        notices);
+    assertEquals(2, logs.size());
+    assertEquals(logs.get(0), logs.get(1));
+    assertTrue(logs.get(0).contains("sumup.api.deprecation"));
+    assertTrue(logs.get(0).contains("GetCheckout"));
+    assertTrue(logs.get(0).contains("2027-01-01T00:00:00Z"));
+    assertTrue(logs.get(0).contains("/v2"));
+    assertTrue(logs.get(0).contains("/guide"));
 
     http.headers =
         HttpHeaders.of(Map.of("Sunset", List.of("Thu, 01 Jul 2027 00:00:00 GMT")), (a, b) -> true);
     new CheckoutsAsyncClient(api).get("third").join();
-    assertEquals(2, notices.size());
-    assertEquals(Instant.parse("2027-07-01T00:00:00Z"), notices.get(1).sunsetAt());
+    assertEquals(3, logs.size());
+    assertTrue(logs.get(2).contains("2027-07-01T00:00:00Z"));
   }
 
   @Test

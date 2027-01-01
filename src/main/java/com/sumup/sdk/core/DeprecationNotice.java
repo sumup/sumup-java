@@ -7,7 +7,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.regex.Pattern;
 
 /** Dates and links advertised by an API operation. Missing fields are null. */
-public record DeprecationNotice(
+record DeprecationNotice(
     String operationId,
     Instant deprecatedAt,
     Instant sunsetAt,

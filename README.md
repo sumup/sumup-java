@@ -254,11 +254,11 @@ readerIdFuture
     .join();
 ```
 
-## API deprecation warnings
+## Logging
 
-When a response includes a valid `Deprecation` or `Sunset` date, the client warns through `System.Logger` once per operation. It warns again if the dates or links change. The notice includes the OpenAPI operation ID, available dates, and any replacement and documentation links.
+SDK logging is off by default. Call `.logger(System.getLogger("com.sumup.sdk"))` on the `SumUpClient` or `SumUpAsyncClient` builder, or pass your own `System.Logger`.
 
-On the `SumUpClient` or `SumUpAsyncClient` builder, call `.deprecationHandler(null)` to disable warnings or `.deprecationHandler(notices::add)` to collect `DeprecationNotice` records.
+Each response with a valid `Deprecation` or `Sunset` date produces a `sumup.api.deprecation` warning when logging is enabled. The warning includes the operation ID, available dates, and any replacement and documentation links. Use your logger to filter or limit repeated warnings.
 
 ## Handling errors
 

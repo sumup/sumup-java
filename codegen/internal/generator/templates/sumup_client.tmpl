@@ -131,9 +131,9 @@ public final class {{ .ClassName }} {
             return this;
         }
 
-        /** Replaces the default API deprecation warning handler. Pass null to disable warnings. */
-        public Builder deprecationHandler(Consumer<DeprecationNotice> handler) {
-            this.apiClientBuilder.deprecationHandler(handler);
+        /** Enables SDK logging. Logging is disabled by default. */
+        public Builder logger(System.Logger logger) {
+            this.apiClientBuilder.logger(logger);
             return this;
         }
 

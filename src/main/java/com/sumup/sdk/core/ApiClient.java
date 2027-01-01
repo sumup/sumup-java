@@ -29,8 +29,6 @@ import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Consumer;
 
 /** Minimal HTTP client wrapper used by the generated SDK clients. */
 public final class ApiClient {
@@ -43,8 +41,7 @@ public final class ApiClient {
   private final Duration requestTimeout;
   private final ObjectMapper objectMapper;
   private final String accessToken;
-  private final Consumer<DeprecationNotice> deprecationHandler;
-  private final Map<String, DeprecationNotice> notices = new ConcurrentHashMap<>();
+  private final System.Logger logger;
 
   private ApiClient(Builder builder) {
     HttpClient.Builder httpBuilder =
@@ -58,7 +55,7 @@ public final class ApiClient {
         builder.requestTimeout != null ? builder.requestTimeout : DEFAULT_REQUEST_TIMEOUT;
     this.objectMapper = builder.objectMapper != null ? builder.objectMapper : defaultObjectMapper();
     this.accessToken = builder.accessToken;
-    this.deprecationHandler = builder.deprecationHandler;
+    this.logger = builder.logger;
   }
 
   public static Builder builder() {
@@ -206,15 +203,15 @@ public final class ApiClient {
   }
 
   private void reportDeprecation(String operationId, HttpResponse<?> response) {
-    if (deprecationHandler == null || operationId == null) {
+    if (logger == null || operationId == null) {
       return;
     }
     var notice = DeprecationNotice.from(operationId, response.headers());
-    if (notice == null || notice.equals(notices.put(operationId, notice))) {
+    if (notice == null) {
       return;
     }
     try {
-      deprecationHandler.accept(notice);
+      logger.log(System.Logger.Level.WARNING, () -> "sumup.api.deprecation " + notice);
     } catch (RuntimeException ignored) {
       // Diagnostics must not interrupt payments or mask API errors.
     }
@@ -422,14 +419,11 @@ public final class ApiClient {
     private URI baseUri;
     private ObjectMapper objectMapper;
     private String accessToken;
-    private Consumer<DeprecationNotice> deprecationHandler =
-        notice ->
-            System.getLogger("com.sumup.sdk")
-                .log(System.Logger.Level.WARNING, "SumUp API deprecation: " + notice);
+    private System.Logger logger;
 
-    /** Replaces the default warning handler. Pass null to disable warnings. */
-    public Builder deprecationHandler(Consumer<DeprecationNotice> handler) {
-      this.deprecationHandler = handler;
+    /** Enables SDK logging. Logging is disabled by default. */
+    public Builder logger(System.Logger logger) {
+      this.logger = logger;
       return this;
     }
 

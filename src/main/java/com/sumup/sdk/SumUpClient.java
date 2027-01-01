@@ -14,11 +14,9 @@ import com.sumup.sdk.clients.SalesClient;
 import com.sumup.sdk.clients.TokensClient;
 import com.sumup.sdk.clients.TransactionsClient;
 import com.sumup.sdk.core.ApiClient;
-import com.sumup.sdk.core.DeprecationNotice;
 import java.net.http.HttpClient;
 import java.time.Duration;
 import java.util.Objects;
-import java.util.function.Consumer;
 
 /**
  * Entry point for the SumUp Java SDK. Use {@link Builder} to configure HTTP behavior and access
@@ -265,9 +263,9 @@ public final class SumUpClient {
       return this;
     }
 
-    /** Replaces the default API deprecation warning handler. Pass null to disable warnings. */
-    public Builder deprecationHandler(Consumer<DeprecationNotice> handler) {
-      this.apiClientBuilder.deprecationHandler(handler);
+    /** Enables SDK logging. Logging is disabled by default. */
+    public Builder logger(System.Logger logger) {
+      this.apiClientBuilder.logger(logger);
       return this;
     }
 
