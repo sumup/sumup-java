@@ -78,17 +78,18 @@ final class ApiClientTest {
     new CheckoutsAsyncClient(api).get("second").join();
     assertEquals(2, logs.size());
     assertEquals(logs.get(0), logs.get(1));
-    assertTrue(logs.get(0).contains("sumup.api.deprecation"));
-    assertTrue(logs.get(0).contains("GetCheckout"));
-    assertTrue(logs.get(0).contains("2027-01-01T00:00:00Z"));
-    assertTrue(logs.get(0).contains("/v2"));
-    assertTrue(logs.get(0).contains("/guide"));
+    assertEquals(
+        "SumUp API deprecation notice. Deprecated as of 2027-01-01T00:00:00Z."
+            + " Use /v2 instead. See /guide",
+        logs.get(0));
 
     http.headers =
         HttpHeaders.of(Map.of("Sunset", List.of("Thu, 01 Jul 2027 00:00:00 GMT")), (a, b) -> true);
     new CheckoutsAsyncClient(api).get("third").join();
     assertEquals(3, logs.size());
-    assertTrue(logs.get(2).contains("2027-07-01T00:00:00Z"));
+    assertEquals(
+        "SumUp API deprecation notice. Scheduled for removal on 2027-07-01T00:00:00Z.",
+        logs.get(2));
   }
 
   @Test

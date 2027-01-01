@@ -102,7 +102,6 @@ public final class TokensClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Token>() {},
-        requestOptions,
-        "CreateMerchantToken");
+        requestOptions);
   }
 }

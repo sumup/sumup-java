@@ -97,8 +97,7 @@ public final class MembershipsAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.ListMembershipsResponse>() {},
-        requestOptions,
-        "ListMemberships");
+        requestOptions);
   }
 
   /** Optional query parameters for this request. */

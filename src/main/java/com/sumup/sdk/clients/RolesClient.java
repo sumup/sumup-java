@@ -82,8 +82,7 @@ public final class RolesClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Role>() {},
-        requestOptions,
-        "CreateMerchantRole");
+        requestOptions);
   }
 
   /**
@@ -126,8 +125,7 @@ public final class RolesClient {
             "{merchant_code}", ApiClient.urlEncode(ApiClient.parameterValue(merchantCode)));
     path = path.replace("{role_id}", ApiClient.urlEncode(ApiClient.parameterValue(roleId)));
 
-    this.apiClient.send(
-        HttpMethod.DELETE, path, null, null, null, null, requestOptions, "DeleteMerchantRole");
+    this.apiClient.send(HttpMethod.DELETE, path, null, null, null, null, requestOptions);
   }
 
   /**
@@ -179,8 +177,7 @@ public final class RolesClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Role>() {},
-        requestOptions,
-        "GetMerchantRole");
+        requestOptions);
   }
 
   /**
@@ -229,8 +226,7 @@ public final class RolesClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.ListMerchantRolesResponse>() {},
-        requestOptions,
-        "ListMerchantRoles");
+        requestOptions);
   }
 
   /**
@@ -295,7 +291,6 @@ public final class RolesClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Role>() {},
-        requestOptions,
-        "UpdateMerchantRole");
+        requestOptions);
   }
 }

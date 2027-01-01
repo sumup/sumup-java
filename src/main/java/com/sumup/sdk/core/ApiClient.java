@@ -80,18 +80,6 @@ public final class ApiClient {
       Object body,
       TypeReference<T> responseType,
       RequestOptions requestOptions) {
-    return send(method, path, queryParams, headerParams, body, responseType, requestOptions, null);
-  }
-
-  public <T> T send(
-      HttpMethod method,
-      String path,
-      Map<String, Object> queryParams,
-      Map<String, String> headerParams,
-      Object body,
-      TypeReference<T> responseType,
-      RequestOptions requestOptions,
-      String operationId) {
     HttpRequest request =
         buildRequest(method, path, queryParams, headerParams, body, requestOptions);
     HttpResponse<String> response;
@@ -104,7 +92,7 @@ public final class ApiClient {
       throw transportException(e);
     }
     try {
-      return readResponse(response, responseType, operationId);
+      return readResponse(response, responseType);
     } catch (IOException e) {
       throw new ApiException("Failed to decode response", e);
     }
@@ -128,19 +116,6 @@ public final class ApiClient {
       Object body,
       TypeReference<T> responseType,
       RequestOptions requestOptions) {
-    return sendAsync(
-        method, path, queryParams, headerParams, body, responseType, requestOptions, null);
-  }
-
-  public <T> CompletableFuture<T> sendAsync(
-      HttpMethod method,
-      String path,
-      Map<String, Object> queryParams,
-      Map<String, String> headerParams,
-      Object body,
-      TypeReference<T> responseType,
-      RequestOptions requestOptions,
-      String operationId) {
     HttpRequest request =
         buildRequest(method, path, queryParams, headerParams, body, requestOptions);
     return httpClient
@@ -158,7 +133,7 @@ public final class ApiClient {
                 throw transportException(cause);
               }
               try {
-                return readResponse(response, responseType, operationId);
+                return readResponse(response, responseType);
               } catch (IOException e) {
                 throw new ApiException("Failed to decode response", e);
               }
@@ -202,25 +177,24 @@ public final class ApiClient {
     return requestBuilder.build();
   }
 
-  private void reportDeprecation(String operationId, HttpResponse<?> response) {
-    if (logger == null || operationId == null) {
+  private void reportDeprecation(HttpResponse<?> response) {
+    if (logger == null) {
       return;
     }
-    var notice = DeprecationNotice.from(operationId, response.headers());
+    var notice = DeprecationNotice.from(response.headers());
     if (notice == null) {
       return;
     }
     try {
-      logger.log(System.Logger.Level.WARNING, () -> "sumup.api.deprecation " + notice);
+      logger.log(System.Logger.Level.WARNING, notice::message);
     } catch (RuntimeException ignored) {
       // Diagnostics must not interrupt payments or mask API errors.
     }
   }
 
-  private <T> T readResponse(
-      HttpResponse<String> response, TypeReference<T> responseType, String operationId)
+  private <T> T readResponse(HttpResponse<String> response, TypeReference<T> responseType)
       throws IOException {
-    reportDeprecation(operationId, response);
+    reportDeprecation(response);
     int status = response.statusCode();
     if (status / 100 == 2) {
       if (responseType == null) {

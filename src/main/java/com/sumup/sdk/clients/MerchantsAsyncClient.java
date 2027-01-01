@@ -72,8 +72,7 @@ public final class MerchantsAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Merchant>() {},
-        requestOptions,
-        "GetMerchant");
+        requestOptions);
   }
 
   /**
@@ -126,8 +125,7 @@ public final class MerchantsAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Person>() {},
-        requestOptions,
-        "GetPerson");
+        requestOptions);
   }
 
   /**
@@ -178,7 +176,6 @@ public final class MerchantsAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.ListPersonsResponseBody>() {},
-        requestOptions,
-        "ListPersons");
+        requestOptions);
   }
 }

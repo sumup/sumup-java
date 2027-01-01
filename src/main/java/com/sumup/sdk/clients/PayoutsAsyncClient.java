@@ -138,8 +138,7 @@ public final class PayoutsAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.FinancialPayouts>() {},
-        requestOptions,
-        "ListPayoutsV1");
+        requestOptions);
   }
 
   /** Optional query parameters for this request. */

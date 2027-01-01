@@ -80,8 +80,7 @@ public final class CustomersAsyncClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Customer>() {},
-        requestOptions,
-        "CreateCustomer");
+        requestOptions);
   }
 
   /**
@@ -126,14 +125,7 @@ public final class CustomersAsyncClient {
     path = path.replace("{token}", ApiClient.urlEncode(ApiClient.parameterValue(token)));
 
     return this.apiClient.sendAsync(
-        HttpMethod.DELETE,
-        path,
-        null,
-        null,
-        null,
-        null,
-        requestOptions,
-        "DeactivatePaymentInstrument");
+        HttpMethod.DELETE, path, null, null, null, null, requestOptions);
   }
 
   /**
@@ -180,8 +172,7 @@ public final class CustomersAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Customer>() {},
-        requestOptions,
-        "GetCustomer");
+        requestOptions);
   }
 
   /**
@@ -230,8 +221,7 @@ public final class CustomersAsyncClient {
         null,
         null,
         new TypeReference<java.util.List<com.sumup.sdk.models.PaymentInstrumentResponse>>() {},
-        requestOptions,
-        "ListPaymentInstruments");
+        requestOptions);
   }
 
   /**
@@ -288,7 +278,6 @@ public final class CustomersAsyncClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Customer>() {},
-        requestOptions,
-        "UpdateCustomer");
+        requestOptions);
   }
 }

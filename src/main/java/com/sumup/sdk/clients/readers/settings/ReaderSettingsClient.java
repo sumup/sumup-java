@@ -81,8 +81,7 @@ public final class ReaderSettingsClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.readers.settings.GetReaderSettingsResponse>() {},
-        requestOptions,
-        "GetReaderSettings");
+        requestOptions);
   }
 
   /**
@@ -153,7 +152,6 @@ public final class ReaderSettingsClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.readers.settings.UpdateReaderSettingsResponse>() {},
-        requestOptions,
-        "UpdateReaderSettings");
+        requestOptions);
   }
 }

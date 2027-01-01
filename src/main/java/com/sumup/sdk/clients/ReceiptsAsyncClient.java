@@ -115,8 +115,7 @@ public final class ReceiptsAsyncClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.Receipt>() {},
-        requestOptions,
-        "GetReceipt");
+        requestOptions);
   }
 
   /** Optional query parameters for this request. */

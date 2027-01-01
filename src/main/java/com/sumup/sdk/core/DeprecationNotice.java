@@ -8,15 +8,11 @@ import java.util.regex.Pattern;
 
 /** Dates and links advertised by an API operation. Missing fields are null. */
 record DeprecationNotice(
-    String operationId,
-    Instant deprecatedAt,
-    Instant sunsetAt,
-    String successorVersion,
-    String documentation) {
+    Instant deprecatedAt, Instant sunsetAt, String successorVersion, String documentation) {
   private static final Pattern LINK =
       Pattern.compile("<([^<>\\s]+)>\\s*;\\s*rel=\"(successor-version|deprecation)\"");
 
-  static DeprecationNotice from(String operationId, HttpHeaders headers) {
+  static DeprecationNotice from(HttpHeaders headers) {
     Instant deprecatedAt =
         headers.firstValue("Deprecation").map(DeprecationNotice::parseDate).orElse(null);
     Instant sunsetAt =
@@ -36,7 +32,24 @@ record DeprecationNotice(
         }
       }
     }
-    return new DeprecationNotice(operationId, deprecatedAt, sunsetAt, successor, documentation);
+    return new DeprecationNotice(deprecatedAt, sunsetAt, successor, documentation);
+  }
+
+  String message() {
+    var message = new StringBuilder("SumUp API deprecation notice.");
+    if (deprecatedAt != null) {
+      message.append(" Deprecated as of ").append(deprecatedAt).append('.');
+    }
+    if (sunsetAt != null) {
+      message.append(" Scheduled for removal on ").append(sunsetAt).append('.');
+    }
+    if (successorVersion != null) {
+      message.append(" Use ").append(successorVersion).append(" instead.");
+    }
+    if (documentation != null) {
+      message.append(" See ").append(documentation);
+    }
+    return message.toString();
   }
 
   private static Instant parseDate(String value) {

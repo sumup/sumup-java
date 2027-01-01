@@ -100,8 +100,7 @@ public final class ReadersClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Reader>() {},
-        requestOptions,
-        "CreateReader");
+        requestOptions);
   }
 
   /**
@@ -144,8 +143,7 @@ public final class ReadersClient {
             "{merchant_code}", ApiClient.urlEncode(ApiClient.parameterValue(merchantCode)));
     path = path.replace("{reader_id}", ApiClient.urlEncode(ApiClient.parameterValue(readerId)));
 
-    this.apiClient.send(
-        HttpMethod.DELETE, path, null, null, null, null, requestOptions, "DeleteReader");
+    this.apiClient.send(HttpMethod.DELETE, path, null, null, null, null, requestOptions);
   }
 
   /**
@@ -226,8 +224,7 @@ public final class ReadersClient {
         headerParams,
         null,
         new TypeReference<com.sumup.sdk.models.Reader>() {},
-        requestOptions,
-        "GetReader");
+        requestOptions);
   }
 
   /**
@@ -296,8 +293,7 @@ public final class ReadersClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.StatusResponse>() {},
-        requestOptions,
-        "GetReaderStatus");
+        requestOptions);
   }
 
   /**
@@ -345,8 +341,7 @@ public final class ReadersClient {
         null,
         null,
         new TypeReference<com.sumup.sdk.models.ListReadersResponse>() {},
-        requestOptions,
-        "ListReaders");
+        requestOptions);
   }
 
   /**
@@ -411,8 +406,7 @@ public final class ReadersClient {
         null,
         request,
         new TypeReference<com.sumup.sdk.models.Reader>() {},
-        requestOptions,
-        "UpdateReader");
+        requestOptions);
   }
 
   /** Optional header overrides for this request. */
