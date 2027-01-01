@@ -41,6 +41,7 @@ public final class ApiClient {
   private final Duration requestTimeout;
   private final ObjectMapper objectMapper;
   private final String accessToken;
+  private final System.Logger logger;
 
   private ApiClient(Builder builder) {
     HttpClient.Builder httpBuilder =
@@ -54,6 +55,7 @@ public final class ApiClient {
         builder.requestTimeout != null ? builder.requestTimeout : DEFAULT_REQUEST_TIMEOUT;
     this.objectMapper = builder.objectMapper != null ? builder.objectMapper : defaultObjectMapper();
     this.accessToken = builder.accessToken;
+    this.logger = builder.logger;
   }
 
   public static Builder builder() {
@@ -175,8 +177,24 @@ public final class ApiClient {
     return requestBuilder.build();
   }
 
+  private void reportDeprecation(HttpResponse<?> response) {
+    if (logger == null) {
+      return;
+    }
+    var notice = DeprecationNotice.from(response.headers());
+    if (notice == null) {
+      return;
+    }
+    try {
+      logger.log(System.Logger.Level.WARNING, notice::message);
+    } catch (RuntimeException ignored) {
+      // Diagnostics must not interrupt payments or mask API errors.
+    }
+  }
+
   private <T> T readResponse(HttpResponse<String> response, TypeReference<T> responseType)
       throws IOException {
+    reportDeprecation(response);
     int status = response.statusCode();
     if (status / 100 == 2) {
       if (responseType == null) {
@@ -375,6 +393,13 @@ public final class ApiClient {
     private URI baseUri;
     private ObjectMapper objectMapper;
     private String accessToken;
+    private System.Logger logger;
+
+    /** Enables SDK logging. Logging is disabled by default. */
+    public Builder logger(System.Logger logger) {
+      this.logger = logger;
+      return this;
+    }
 
     public Builder httpClient(HttpClient httpClient) {
       this.httpClient = Objects.requireNonNull(httpClient, "httpClient");

@@ -263,6 +263,12 @@ public final class SumUpClient {
       return this;
     }
 
+    /** Enables SDK logging. Logging is disabled by default. */
+    public Builder logger(System.Logger logger) {
+      this.apiClientBuilder.logger(logger);
+      return this;
+    }
+
     /**
      * Overrides the base URI used by the underlying ApiClient.
      *

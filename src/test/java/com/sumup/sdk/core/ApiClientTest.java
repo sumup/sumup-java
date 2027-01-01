@@ -9,6 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.sumup.sdk.clients.CheckoutsAsyncClient;
+import com.sumup.sdk.clients.CheckoutsClient;
 import com.sumup.sdk.clients.ReadersClient;
 import java.io.IOException;
 import java.net.Authenticator;
@@ -20,8 +22,11 @@ import java.net.http.HttpHeaders;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.ResourceBundle;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import javax.net.ssl.SSLContext;
@@ -30,6 +35,62 @@ import javax.net.ssl.SSLSession;
 import org.junit.jupiter.api.Test;
 
 final class ApiClientTest {
+
+  @Test
+  void logsEachSyncAndAsyncResponseWhenConfigured() {
+    var http = new CapturingHttpClient(200, "{}");
+    var logs = new ArrayList<String>();
+    var logger =
+        new System.Logger() {
+          public String getName() {
+            return "test";
+          }
+
+          public boolean isLoggable(Level level) {
+            return level == Level.WARNING;
+          }
+
+          public void log(Level level, ResourceBundle bundle, String message, Throwable error) {
+            logs.add(message);
+            throw new IllegalStateException("logger unavailable");
+          }
+
+          public void log(Level level, ResourceBundle bundle, String message, Object... params) {
+            log(level, bundle, message, (Throwable) null);
+          }
+        };
+    var api = ApiClient.builder().httpClient(http).logger(logger).build();
+    var client = new CheckoutsClient(api);
+    http.headers = HttpHeaders.of(Map.of("Deprecation", List.of("invalid")), (a, b) -> true);
+    client.get("invalid");
+    http.headers =
+        HttpHeaders.of(
+            Map.of(
+                "Deprecation", List.of("@1798761600"),
+                "Link",
+                    List.of(
+                        "</next>; rel=\"next\"",
+                        "</v2>; rel=\"successor-version\", </guide>; rel=\"deprecation\"")),
+            (a, b) -> true);
+    new CheckoutsClient(ApiClient.builder().httpClient(http).build()).get("quiet");
+    assertTrue(logs.isEmpty());
+    client.get("first");
+    new CheckoutsAsyncClient(api).get("second").join();
+    assertEquals(2, logs.size());
+    assertEquals(logs.get(0), logs.get(1));
+    assertEquals(
+        "SumUp API deprecation notice. Deprecated as of 2027-01-01T00:00:00Z."
+            + " Use /v2 instead. See /guide",
+        logs.get(0));
+
+    http.headers =
+        HttpHeaders.of(Map.of("Sunset", List.of("Thu, 01 Jul 2027 00:00:00 GMT")), (a, b) -> true);
+    new CheckoutsAsyncClient(api).get("third").join();
+    assertEquals(3, logs.size());
+    assertEquals(
+        "SumUp API deprecation notice. Scheduled for removal on 2027-07-01T00:00:00Z.",
+        logs.get(2));
+  }
 
   @Test
   void defaultAuthorizationUsesAccessToken() {
@@ -240,6 +301,8 @@ final class ApiClientTest {
     private final String body;
     private final IOException failure;
 
+    HttpHeaders headers = HttpHeaders.of(Map.of("Retry-After", List.of("10")), (a, b) -> true);
+
     CapturingHttpClient() {
       this(200, "");
     }
@@ -310,7 +373,7 @@ final class ApiClientTest {
         HttpRequest request, HttpResponse.BodyHandler<T> responseBodyHandler) throws IOException {
       this.lastRequest = request;
       if (failure != null) throw failure;
-      return (HttpResponse<T>) new CapturingHttpResponse(request, status, body);
+      return (HttpResponse<T>) new CapturingHttpResponse(request, status, body, headers);
     }
 
     @Override
@@ -319,7 +382,7 @@ final class ApiClientTest {
       this.lastRequest = request;
       if (failure != null) return CompletableFuture.failedFuture(failure);
       return CompletableFuture.completedFuture(
-          (HttpResponse<T>) new CapturingHttpResponse(request, status, body));
+          (HttpResponse<T>) new CapturingHttpResponse(request, status, body, headers));
     }
 
     @Override
@@ -330,7 +393,7 @@ final class ApiClientTest {
       this.lastRequest = request;
       if (failure != null) return CompletableFuture.failedFuture(failure);
       return CompletableFuture.completedFuture(
-          (HttpResponse<T>) new CapturingHttpResponse(request, status, body));
+          (HttpResponse<T>) new CapturingHttpResponse(request, status, body, headers));
     }
   }
 
@@ -339,7 +402,10 @@ final class ApiClientTest {
     private final int status;
     private final String body;
 
-    CapturingHttpResponse(HttpRequest request, int status, String body) {
+    private final HttpHeaders headers;
+
+    CapturingHttpResponse(HttpRequest request, int status, String body, HttpHeaders headers) {
+      this.headers = headers;
       this.request = request;
       this.status = status;
       this.body = body;
@@ -362,7 +428,7 @@ final class ApiClientTest {
 
     @Override
     public HttpHeaders headers() {
-      return HttpHeaders.of(Map.of("Retry-After", java.util.List.of("10")), (a, b) -> true);
+      return headers;
     }
 
     @Override
