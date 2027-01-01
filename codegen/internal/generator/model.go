@@ -2,6 +2,7 @@ package generator
 
 import (
 	"fmt"
+	"html"
 	"sort"
 	"strings"
 
@@ -293,6 +294,10 @@ func convertOperation(method, path string, item *v3.PathItem, op *v3.Operation, 
 		Operation:        op,
 	}
 
+	if notice := deprecationNotice(op); notice != "" {
+		model.DescriptionLines = append(model.DescriptionLines, "<p>"+notice+"</p>", "")
+	}
+
 	params := collectParameters(item, op)
 	model.PathParams = filterParams(params, parameterInPath, resolver, sanitizedID)
 
@@ -348,6 +353,42 @@ func firstTag(tags []string) string {
 		return "core"
 	}
 	return tags[0]
+}
+
+func deprecationNotice(op *v3.Operation) string {
+	var details map[string]string
+	var description string
+	if op.Extensions != nil {
+		if node := op.Extensions.GetOrZero("x-deprecation"); node != nil {
+			_ = node.Decode(&details)
+		}
+		description = strings.TrimSpace(details["description"])
+		if description == "" {
+			if legacy := op.Extensions.GetOrZero("x-deprecation-notice"); legacy != nil {
+				description = legacy.Value
+			}
+		}
+	}
+	var parts []string
+	if op.Deprecated != nil && *op.Deprecated {
+		parts = append(parts, "<strong>Deprecated.</strong>")
+	}
+	if description = strings.Join(strings.Fields(description), " "); description != "" {
+		parts = append(parts, html.EscapeString(description))
+	}
+	if date := strings.TrimSpace(details["date"]); date != "" {
+		parts = append(parts, "Deprecation on "+html.EscapeString(date)+".")
+	}
+	if sunset := strings.TrimSpace(details["sunset"]); sunset != "" {
+		parts = append(parts, "Sunset on "+html.EscapeString(sunset)+".")
+	}
+	if successor := strings.TrimSpace(details["successor-version"]); successor != "" {
+		parts = append(parts, "Use "+html.EscapeString(successor)+" instead.")
+	}
+	if documentation := strings.TrimSpace(details["documentation"]); documentation != "" {
+		parts = append(parts, `<a href="`+html.EscapeString(documentation)+`">Documentation</a>`)
+	}
+	return strings.NewReplacer("*/", "*&#47;", "\\", "&#92;").Replace(strings.Join(parts, " "))
 }
 
 // sanitizeOperationID ensures every operation has an identifier used to derive
